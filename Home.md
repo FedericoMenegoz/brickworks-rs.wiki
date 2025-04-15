@@ -1,3 +1,4 @@
 Welcome to the brickworks-rs wiki!
 
-1. [Project Structure](https://github.com/FedericoMenegoz/brickworks-rs/wiki/Project-Structure)
+1. [Project Structure](./Project-Structure.md)
+2. [Set Up Bindgen](./Set-Up-Bindgen.md)

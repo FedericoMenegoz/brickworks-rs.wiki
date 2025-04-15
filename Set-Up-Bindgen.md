@@ -40,7 +40,7 @@ fn main() {
 
     // This is the path to the object file
     let obj_path = output_path.join(static_filename.to_owned() + ".o");
-    // This is the path to the static library file.
+    // This is the path to the static library file
     let lib_path = output_path.join("lib".to_owned() + static_filename + ".a");
 
     // Build the bindings
@@ -107,48 +107,80 @@ fn main() {
         .write_to_file(output_path.join("bindings.rs"))
         .expect("Cound not write bindings to the Rust file");
 }
-4. Run `RUSTFLAGS="-Clinker-plugin-lto -Clinker=clang -Clink-arg=-fuse-ld=lld" cargo build --release`
-5. Modify the `src/c_wrapper/mod.rs`
+```
+4. Run: 
+```bash
+RUSTFLAGS="-Clinker-plugin-lto -Clinker=clang -Clink-arg=-fuse-ld=lld" cargo build --release
+```
+5. Modify the `src/c_wrapper/mod.rs`:
 ```rust
 include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
 ```
-Now you should be able to call all the functions from the included modules in the `src/c_wrapper/wrapper.h`.
+You should now be able to call all the functions from the included modules in `src/c_wrapper/wrapper.h`.
 
-## Errors with mac x86_64
-### LDD
-Running `RUSTFLAGS="-Clinker-plugin-lto -Clinker=clang -Clink-arg=-fuse-ld=lld" cargo build --release` generates the following error `clang: error: invalid linker name in argument '-fuse-ld=lld'`. 
-Checking `lld` with `brew info llvm` as written [here](https://stackoverflow.com/questions/66081944/invalid-linker-name-in-argument-fuse-ld-lld) the output said:
+---
+
+## Errors with macOs (x86_64)
+
+### LDD not installed
+
+Running:
+```bash
+RUSTFLAGS="-Clinker-plugin-lto -Clinker=clang -Clink-arg=-fuse-ld=lld" cargo build --release
+```
+May produce
+```
+clang: error: invalid linker name in argument '-fuse-ld=lld'
+```
+
+As stated [here](https://stackoverflow.com/questions/66081944/invalid-linker-name-in-argument-fuse-ld-lld) check with:
+```bash
+brew info llvm
+```
+If the output mention LLD being separate:
 ```
 LLD is now provided in a separate formula:
   brew install lld
 ```
-So I installed lld with `brew install lld`.
+Run:
+```bash
+brew install lld
+```
+
 ### LLD unknown arguments
-I think this is a problem only with my version of mac:
+This may be specific to x86_64:
 ```
 ld64.lld: error: unknown argument '-plugin-opt=O0'
           ld64.lld: error: unknown argument '-plugin-opt=mcpu=penryn'
 ```
-You can find a workaround explained in this [issue](https://github.com/rust-lang/rust/issues/60059).
+See [this issue](https://github.com/rust-lang/rust/issues/60059) for a workaround.
+
+---
 
 ## Warnings
 ### Naming Conventions
-The auto generated bindings will not adhere with the Rust conventions, so to mute these warnings add to the `src/c_wrapper/mod.rs` the following:
+The generated bindings will not follow Rust naming conventions. To silence the warnings, add to `src/c_wrapper/mod.rs`:
+
 ```rust
 #![allow(non_upper_case_globals)]
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
+
 include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
 ```
+
 ### Not FFI safe
-As stated in this Stackoverflow [question](https://stackoverflow.com/questions/63526076/what-to-do-about-warning-extern-block-uses-type-u128-which-is-not-ffi-safe) and as discussed in this [post](https://blog.rust-lang.org/2024/03/30/i128-layout-update.html) it is likely you will get the following warnings, which you can mute by adding `#![allow(improper_ctypes)]` to the `src/c_wrapper/mod.rs` file, this is not a good solution as it will silence also other potential issue.
-```
-warning: `extern` block uses type `u128`, which is not FFI-safe
-   --> /Volumes/mUsiceTT/UNITN/tesiCIMIL/brickworks-rs/target/debug/build/brickworks-rs-9de268d1832040d2/out/bindings.rs:974:29
-    |
-974 |     pub fn nearbyintl(arg1: u128) -> u128;
-    |                             ^^^^ not FFI-safe
-    |
-    = note: 128-bit integers don't currently have a known stable ABI
+
+You may see this warning:
 
 ```
+warning: `extern` block uses type `u128`, which is not FFI-safe
+```
+
+See [this StackOverflow thread](https://stackoverflow.com/questions/63526076/what-to-do-about-warning-extern-block-uses-type-u128-which-is-not-ffi-safe) and [this post](https://blog.rust-lang.org/2024/03/30/i128-layout-update.html). You can silence it with:
+
+```rust
+#![allow(improper_ctypes)]
+```
+
+However, this suppresses other potentially important issues, so use with caution.
