@@ -1,8 +1,13 @@
 # Build the plugin with nih_plug
 >All the code can be found in this [repository](https://github.com/FedericoMenegoz/Brickworks-rs-plugin).
+## Table of content
+1. [Setting up the project](#setting-up-the-project)
+2. [Implementing the Plugin](#implementing-the-plugin)
+3. [Build and Test the Plugin in a DAW](#build-and-test-the-vst3clap-in-a-daw)
+4. [Standalone](#standalone-debugging)
 ## Setting up the project
 This [video](https://www.youtube.com/watch?v=NWVsZHl_J-I) will tell you what boiler plate you need to get started, I reported everything here anyway:
-1. Create a new project `cargo new --lib one_pole_plugin`
+1. Create a new library project `cargo new --lib one_pole_plugin`
 2. Modify the `Cargo.toml`
 ```toml
 [package]
@@ -81,7 +86,7 @@ fn main() -> nih_plug_xtask::Result<()> {
 This is all the boilerplate needed.
 
 ---
-## Implementing the actual plugin
+## Implementing the plugin
 
 Check the [docs](https://nih-plug.robbertvanderhelm.nl/nih_plug/) and the [examples](https://github.com/robbert-vdh/nih-plug?tab=readme-ov-file#example-plugins) to understand how to use the framework. Here, I mainly show how I adapted the one_pole_wrapper from brickworks-rs.
 
