@@ -316,3 +316,34 @@ This is a required method that just help sharing the parameters between threads.
    ```
 
 2. Copy the generated VST3/CLAP to your system's plugin folder so your DAW can detect it
+
+
+## Standalone Debugging
+
+Running the plugin standalone is helpful for debugging.
+
+1. Refer to the [NIH Plug documentation](https://nih-plug.robbertvanderhelm.nl/nih_plug/wrapper/standalone/fn.nih_export_standalone.html) to enable standalone mode (already done in this repo).
+
+2. Build the standalone:
+   ```bash
+   cargo build
+   ```
+
+3. Run the standalone:
+   ```bash
+   ./target/debug/one_pole_filter
+   ```
+
+   **Note for macOS:** You might see an error like:
+   ```
+   Received 558 samples, while the configured buffer size is 512
+   ```
+   This is usually due to a sample rate mismatch as stated in this [issue](https://github.com/robbert-vdh/nih-plug/issues/147). You can fix it by running:
+   ```bash
+   ./target/debug/one_pole_filter -r 44100
+   ```
+
+4. For additional options, run:
+   ```bash
+   ./target/debug/one_pole_filter --help
+   ```
