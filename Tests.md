@@ -2,7 +2,7 @@
 
 Read the [Documentation](https://doc.rust-lang.org/cargo/commands/cargo-test.html).
 
-## Usefull Commands
+## Useful Commands
 
 1. Get the output `cargo test -- --nocapture`
 2. Run test for only one module `cargo test module_name`
