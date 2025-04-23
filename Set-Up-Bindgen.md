@@ -1,4 +1,9 @@
 # Bindgen
+## Table of content
+1. [Setting up](#set-up)
+2. [Errors (MacOS)](#errors-with-macos-x86_64)
+3. [Warnings](#warnings)
+
 ## Set Up
 1. Add the `bindgen` dependency in `Cargo.toml`, remember it needs to be under the `build-dependencies` [Official Docs](https://rust-lang.github.io/rust-bindgen/tutorial-1.html)
 ```
