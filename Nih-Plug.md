@@ -317,7 +317,7 @@ This is a required method that just help sharing the parameters between threads.
 
 1. Run the following command to build the plugin:
    ```bash
-   cargo xtask bundle gain_plugin --release
+   cargo xtask bundle one_pole_plugin --release
    ```
 
 2. Copy the generated VST3/CLAP to your system's plugin folder so your DAW can detect it
