@@ -8,10 +8,10 @@
 
 ### Project structure 
 - [ ] consider merging `src/global.rs` into `src/native/common.rs`
-- [ ] review and apply relevant parts of the [Rust API guidelines](https://rust-lang.github.io/api-guidelines)
 
 ### Style
 - [ ] update error messages to use lowercase consistently
+- [ ] review and apply relevant parts of the [Rust API guidelines](https://rust-lang.github.io/api-guidelines)
 - [ ] don't forget the docs!
 
 ## Roadmap
