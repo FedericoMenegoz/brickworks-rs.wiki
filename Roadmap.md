@@ -1,3 +1,19 @@
+## Todo
+
+### Safety Assertions and Debug
+- [ ] replace `assert!` with `debug_assert!` where appropriate to exclude checks in release builds 
+- [ ] annotate `should_panic` tests with `#[cfg(debug_assertions)]` when using `debug_assert!`
+- [ ] add `#[cfg(debug_assertions)]` before calling custom `assert_*` functions to omit them in release builds
+- [ ] port relevant assertions from the C version (`bw`)
+
+### Project structure 
+- [ ] consider merging `src/global.rs` into `src/native/common.rs`
+- [ ] review and apply relevant parts of the [Rust API guidelines](https://rust-lang.github.io/api-guidelines)
+
+### Style
+- [ ] update error messages to use lowercase consistently
+- [ ] don't forget the docs!
+
 ## Roadmap
 
 ### Distortion effect [bw_dist](https://www.orastron.com/algorithms/bw_dist)
