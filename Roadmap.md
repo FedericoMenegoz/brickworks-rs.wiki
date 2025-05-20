@@ -9,6 +9,9 @@
 - [ ] add `#[cfg(debug_assertions)]` before calling custom `assert_*` functions to omit them in release builds
 - [ ] port relevant assertions from the C version (`bw`)
 
+### API
+- [ ] update `OnePoleWrapper.process()` method signature for the `y` output buffer from `Option<&mut [&mut [f32]]>` to `Option<&mut [Option<&mut [f32]>]>` so wrapper and native will be identical... and would be nice to understand why do we need the second `Option`
+
 ### Project structure 
 - [ ] consider merging `src/global.rs` into `src/native/common.rs`
 - [ ] find a place for unit testing
