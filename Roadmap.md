@@ -1,4 +1,7 @@
 ## Todo
+### Efficiency
+- [ ] add `#[inline(always)]` as in bw
+- [ ] read the [Rust Performance Book](https://nnethercote.github.io/perf-book/benchmarking.html)
 
 ### Safety Assertions and Debug
 - [ ] replace `assert!` with `debug_assert!` where appropriate to exclude checks in release builds 
@@ -8,9 +11,12 @@
 
 ### Project structure 
 - [ ] consider merging `src/global.rs` into `src/native/common.rs`
+- [ ] find a place for unit testing
 
 ### Style
 - [ ] update error messages to use lowercase consistently
+- [ ] change `get_yz1` to `get_y_z1` in `one_pole.rs` and `one_pole_wrapper.rs`
+- [ ] uniform `x_0` and `y_0` or `x0` and `y0` don't use both! 
 - [ ] review and apply relevant parts of the [Rust API guidelines](https://rust-lang.github.io/api-guidelines)
 - [ ] don't forget the docs!
 
@@ -27,9 +33,10 @@ The submodules below are listed in topological order based on their dependency g
 
 #### One-pole lowpass filter `bw_one_pole`
 - [X] `bw_one_pole` wrapper
-- [ ] `bw_one_pole` port skeleton and TDD
-- [ ] `bw_one_pole` port implementation
-- [ ] `bw_one_pole` testing
+- [X] `bw_one_pole` port skeleton and TDD
+- [X] `bw_one_pole` port implementation
+- [X] `bw_one_pole` testing
+- [ ] `bw_one_pole` documentation
 
 #### Antialiased hard clipper `bw_clip`
 - [ ] `bw_clip` wrapper
