@@ -22,6 +22,7 @@
 - [ ] uniform `x_0` and `y_0` or `x0` and `y0` don't use both! 
 - [ ] review and apply relevant parts of the [Rust API guidelines](https://rust-lang.github.io/api-guidelines)
 - [ ] don't forget the docs!
+- [ ] remove the various `allow(condition(bad code))`
 
 ## Roadmap
 
