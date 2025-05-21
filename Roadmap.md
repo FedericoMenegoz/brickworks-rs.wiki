@@ -1,28 +1,29 @@
 ## Todo
 ### Efficiency
-- [ ] add `#[inline(always)]` as in bw
 - [ ] read the [Rust Performance Book](https://nnethercote.github.io/perf-book/benchmarking.html)
+- [X] ~~add `#[inline(always)]` as in bw~~
 
 ### Safety Assertions and Debug
-- [ ] replace `assert!` with `debug_assert!` where appropriate to exclude checks in release builds 
-- [ ] annotate `should_panic` tests with `#[cfg(debug_assertions)]` when using `debug_assert!`
-- [ ] add `#[cfg(debug_assertions)]` before calling custom `assert_*` functions to omit them in release builds
-- [ ] port relevant assertions from the C version (`bw`)
+- [ ] port relevant assertions from the C version (`bw`), for instance in `bw` they check if the sample rate is set only on BW_ASSERT_DEEP
+- [ ] remove the various `allow(condition(bad code))` when the module is implemented
+- [X] ~~replace `assert!` with `debug_assert!` where appropriate to exclude checks in release builds~~
+- [X] ~~annotate `should_panic` tests with `#[cfg(debug_assertions)]` when using `debug_assert!`~~
+- [X] ~~add `#[cfg(debug_assertions)]` before calling custom `assert_*` functions to omit them in release builds~~
 
 ### API
 - [ ] update `OnePoleWrapper.process()` method signature for the `y` output buffer from `Option<&mut [&mut [f32]]>` to `Option<&mut [Option<&mut [f32]>]>` so wrapper and native will be identical... and would be nice to understand why do we need the second `Option`
+- [ ] review and apply relevant parts of the [Rust API guidelines](https://rust-lang.github.io/api-guidelines)
+- [X] ~~implement `Default` trait for `OnePole`~~
 
 ### Project structure 
-- [ ] consider merging `src/global.rs` into `src/native/common.rs`
+- [ ] consider merging `src/global.rs` into `src/native/common.rs` and remove their use from OnePoleWrapper
 - [ ] find a place for unit testing
-
-### Style
-- [ ] update error messages to use lowercase consistently
-- [ ] change `get_yz1` to `get_y_z1` in `one_pole.rs` and `one_pole_wrapper.rs`
-- [ ] uniform `x_0` and `y_0` or `x0` and `y0` don't use both! 
-- [ ] review and apply relevant parts of the [Rust API guidelines](https://rust-lang.github.io/api-guidelines)
+### Docs
 - [ ] don't forget the docs!
-- [ ] remove the various `allow(condition(bad code))`
+### Style
+- [X] ~~update error messages to use lowercase consistently~~
+- [X] ~~change `get_yz1` to `get_y_z1` in `one_pole.rs` and `one_pole_wrapper.rs`~~
+- [X] ~~uniform `x_0` and `y_0` or `x0` and `y0` don't use both!~~
 
 ## Roadmap
 
